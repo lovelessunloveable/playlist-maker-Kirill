@@ -5,10 +5,12 @@ import com.practicum.playlistmaker.data.dto.BaseResponse
 import com.practicum.playlistmaker.data.dto.TrackSearchResponse
 import com.practicum.playlistmaker.data.dto.TracksSearchRequest
 
-class RetrofitNetworkClient : NetworkClient {
+class RetrofitNetworkClient(
+    private val storage: Storage
+) : NetworkClient {
     override fun doRequest(dto: Any): BaseResponse {
         return when (dto) {
-            is TracksSearchRequest -> TrackSearchResponse(emptyList()).apply {
+            is TracksSearchRequest -> TrackSearchResponse(storage.getTracks()).apply {
                 resultCode = HTTP_OK
             }
             else -> BaseResponse().apply {
