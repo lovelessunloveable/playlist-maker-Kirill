@@ -3,7 +3,6 @@ package com.practicum.playlistmaker.ui.search
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.practicum.playlistmaker.domain.api.TrackSearchInteractor
-import com.practicum.playlistmaker.domain.model.Track
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -19,9 +18,6 @@ class SearchViewModel(
     val searchScreenState: StateFlow<SearchState> = _searchScreenState.asStateFlow()
 
     private var activeSearchJob: Job? = null
-
-    var selectedTrack: Track? = null
-        private set
 
     fun searchTracks(rawQuery: String) {
         val expression = rawQuery.trim()
@@ -47,10 +43,5 @@ class SearchViewModel(
     fun clearSearch() {
         activeSearchJob?.cancel()
         _searchScreenState.value = SearchState.Initial
-        selectedTrack = null
-    }
-
-    fun selectTrack(track: Track) {
-        selectedTrack = track
     }
 }

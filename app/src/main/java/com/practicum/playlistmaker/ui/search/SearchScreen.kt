@@ -96,10 +96,7 @@ fun SearchScreen(
 
             SearchContent(
                 state = screenState,
-                onTrackClick = { track ->
-                    searchViewModel.selectTrack(track)
-                    onTrackClick(track)
-                },
+                onTrackClick = onTrackClick,
                 modifier = Modifier
                     .fillMaxSize()
                     .padding(horizontal = horizontalPadding)
@@ -225,10 +222,8 @@ private fun SearchContent(
         }
         is SearchState.Fail -> {
             SearchInformer(
-                title = stringResource(R.string.search_error_title),
-                subtitle = state.error.ifBlank {
-                    stringResource(R.string.search_error_subtitle)
-                },
+                title = state.error.ifBlank { stringResource(R.string.search_error_title) },
+                subtitle = stringResource(R.string.search_error_subtitle),
                 modifier = modifier
             )
         }
