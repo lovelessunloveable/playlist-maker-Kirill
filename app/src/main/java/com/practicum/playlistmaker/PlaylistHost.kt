@@ -24,26 +24,34 @@ fun PlaylistHost(
 ) {
     val context = LocalContext.current
 
+    fun navigateTo(screen: AppRoute) {
+        navController.navigate(screen.path)
+    }
+
+    fun navigateBack() {
+        navController.popBackStack()
+    }
+
     NavHost(
         navController = navController,
         startDestination = AppRoute.MAIN.path
     ) {
         composable(AppRoute.MAIN.path) {
             MainMenuScreen(
-                onSearchClick = { navController.navigate(AppRoute.SEARCH.path) },
+                onSearchClick = { navigateTo(AppRoute.SEARCH) },
                 onPlaylistsClick = {
                     showSectionToast(context, context.getString(R.string.menu_playlists))
                 },
                 onFavoritesClick = {
                     showSectionToast(context, context.getString(R.string.menu_favorites))
                 },
-                onSettingsClick = { navController.navigate(AppRoute.SETTINGS.path) }
+                onSettingsClick = { navigateTo(AppRoute.SETTINGS) }
             )
         }
 
         composable(AppRoute.SEARCH.path) {
             SearchScreen(
-                onBackClick = { navController.popBackStack() }
+                onBackClick = { navigateBack() }
             )
         }
 
@@ -51,7 +59,7 @@ fun PlaylistHost(
             SettingsScreen(
                 isDarkTheme = isDarkTheme,
                 onDarkThemeToggle = onDarkThemeToggle,
-                onBackClick = { navController.popBackStack() },
+                onBackClick = { navigateBack() },
                 onShareClick = { message, chooserTitle ->
                     val shareIntent = Intent(Intent.ACTION_SEND).apply {
                         type = "text/plain"

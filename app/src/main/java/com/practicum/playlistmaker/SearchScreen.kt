@@ -63,7 +63,7 @@ fun SearchScreen(
             SearchInputField(
                 value = query,
                 onValueChange = { query = it },
-                onSubmit = { focusManager.clearFocus() },
+                onSubmit = {},
                 onClear = {
                     query = ""
                     focusManager.clearFocus()
