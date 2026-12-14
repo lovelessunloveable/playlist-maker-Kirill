@@ -22,6 +22,7 @@
     <string name="track_meta_format">%1$s • %2$s</string>
     <string name="track_duration_label">Длительность: %1$s</string>
     <string name="track_open_details">Открыть детали трека</string>
+    <string name="track_cover_description">Обложка трека %1$s</string>
 
     <!-- Settings -->
     <string name="settings_dark_theme">Тёмная тема</string>
