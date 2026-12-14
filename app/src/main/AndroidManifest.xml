@@ -21,15 +21,7 @@
         </activity>
 
         <activity
-            android:name=".SearchActivity"
-            android:exported="false" />
-
-        <activity
             android:name=".MediaActivity"
-            android:exported="false" />
-
-        <activity
-            android:name=".SettingsActivity"
             android:exported="false" />
 
     </application>
