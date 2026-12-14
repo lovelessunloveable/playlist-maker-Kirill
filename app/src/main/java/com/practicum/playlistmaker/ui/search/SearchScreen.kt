@@ -1,5 +1,6 @@
 package com.practicum.playlistmaker.ui.search
 
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -96,10 +97,7 @@ fun SearchScreen(
 
             SearchContent(
                 state = screenState,
-                onTrackClick = { track ->
-                    searchViewModel.selectTrack(track)
-                    onTrackClick(track)
-                },
+                onTrackClick = onTrackClick,
                 modifier = Modifier
                     .fillMaxSize()
                     .padding(horizontal = horizontalPadding)
@@ -225,10 +223,8 @@ private fun SearchContent(
         }
         is SearchState.Fail -> {
             SearchInformer(
-                title = stringResource(R.string.search_error_title),
-                subtitle = state.error.ifBlank {
-                    stringResource(R.string.search_error_subtitle)
-                },
+                title = state.error.ifBlank { stringResource(R.string.search_error_title) },
+                subtitle = stringResource(R.string.search_error_subtitle),
                 modifier = modifier
             )
         }
@@ -287,10 +283,12 @@ private fun TrackRow(
                 .padding(dimensionResource(R.dimen.track_artwork_icon_padding)),
             contentAlignment = Alignment.Center
         ) {
-            Icon(
-                painter = painterResource(R.drawable.ic_track_placeholder),
-                contentDescription = null,
-                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+            Image(
+                painter = painterResource(R.drawable.ic_music),
+                contentDescription = stringResource(
+                    R.string.track_cover_description,
+                    track.trackName
+                ),
                 modifier = Modifier.fillMaxSize()
             )
         }
@@ -364,10 +362,9 @@ fun TrackDetailsScreen(
                             .padding(dimensionResource(R.dimen.details_cover_icon_padding)),
                         contentAlignment = Alignment.Center
                     ) {
-                        Icon(
-                            painter = painterResource(R.drawable.ic_track_placeholder),
+                        Image(
+                            painter = painterResource(R.drawable.ic_music),
                             contentDescription = null,
-                            tint = MaterialTheme.colorScheme.onSurfaceVariant,
                             modifier = Modifier.fillMaxSize()
                         )
                     }

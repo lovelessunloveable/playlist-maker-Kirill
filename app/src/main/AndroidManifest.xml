@@ -21,10 +21,6 @@
             </intent-filter>
         </activity>
 
-        <activity
-            android:name=".ui.playlist.MediaActivity"
-            android:exported="false" />
-
     </application>
 
 </manifest>

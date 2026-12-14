@@ -57,6 +57,24 @@ class TracksRepositoryImplTest {
     }
 
     @Test
+    fun searchTracksContains_formatsErrorWithInjectedTemplate() = runBlocking {
+        val failingClient = object : NetworkClient {
+            override fun doRequest(dto: Any): BaseResponse {
+                return BaseResponse().apply { resultCode = 500 }
+            }
+        }
+        val repository = TracksRepositoryImpl(
+            networkClient = failingClient,
+            simulatedDelayMs = 0L,
+            errorMessageFormat = "Search failed (code %1\$d)"
+        )
+
+        val error = runCatching { repository.searchTracksContains("queen") }.exceptionOrNull()
+        assertTrue(error is IOException)
+        assertEquals("Search failed (code 500)", error?.message)
+    }
+
+    @Test
     fun retrofitNetworkClient_returnsOkForSearchRequestAndBadRequestOtherwise() {
         val client = RetrofitNetworkClient(Storage())
 
