@@ -15,6 +15,13 @@
     <string name="search_placeholder">Поиск</string>
     <string name="search_action_icon">Выполнить поиск</string>
     <string name="search_clear_icon">Очистить запрос</string>
+    <string name="search_empty_result">Ничего не найдено</string>
+    <string name="search_error_title">Проблемы со связью</string>
+    <string name="search_error_subtitle">Проверьте подключение к интернету и повторите попытку</string>
+    <string name="track_details_title">Детали трека</string>
+    <string name="track_meta_format">%1$s • %2$s</string>
+    <string name="track_duration_label">Длительность: %1$s</string>
+    <string name="track_open_details">Открыть детали трека</string>
 
     <!-- Settings -->
     <string name="settings_dark_theme">Тёмная тема</string>

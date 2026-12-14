@@ -27,11 +27,31 @@
     <dimen name="search_clear_button_size">32dp</dimen>
     <dimen name="search_icon_padding">2dp</dimen>
 
+    <!-- Track List & Details -->
+    <dimen name="track_list_item_spacing">8dp</dimen>
+    <dimen name="track_item_padding_vertical">6dp</dimen>
+    <dimen name="track_artwork_size">45dp</dimen>
+    <dimen name="track_artwork_corner_radius">6dp</dimen>
+    <dimen name="track_artwork_icon_padding">10dp</dimen>
+    <dimen name="track_text_spacing_start">10dp</dimen>
+    <dimen name="track_meta_spacing_top">2dp</dimen>
+    <dimen name="informer_spacing">8dp</dimen>
+    <dimen name="details_section_spacing">12dp</dimen>
+    <dimen name="details_cover_size">120dp</dimen>
+    <dimen name="details_cover_corner_radius">12dp</dimen>
+    <dimen name="details_cover_icon_padding">28dp</dimen>
+
     <!-- Text Sizes -->
     <dimen name="text_size_main_title">22sp</dimen>
     <dimen name="text_size_toolbar_title">20sp</dimen>
     <dimen name="text_size_menu_item">16sp</dimen>
     <dimen name="text_size_body">16sp</dimen>
     <dimen name="text_size_search_input">15sp</dimen>
+    <dimen name="text_size_track_title">16sp</dimen>
+    <dimen name="text_size_track_subtitle">12sp</dimen>
+    <dimen name="text_size_informer_title">18sp</dimen>
+    <dimen name="text_size_informer_subtitle">14sp</dimen>
+    <dimen name="text_size_details_title">22sp</dimen>
+    <dimen name="text_size_details_artist">16sp</dimen>
     <dimen name="text_size_placeholder">20sp</dimen>
 </resources>
