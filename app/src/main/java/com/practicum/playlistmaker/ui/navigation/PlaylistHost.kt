@@ -1,4 +1,4 @@
-package com.practicum.playlistmaker
+package com.practicum.playlistmaker.ui.navigation
 
 import android.content.Context
 import android.content.Intent
@@ -9,6 +9,10 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
+import com.practicum.playlistmaker.R
+import com.practicum.playlistmaker.ui.main.MainMenuScreen
+import com.practicum.playlistmaker.ui.search.SearchScreen
+import com.practicum.playlistmaker.ui.setting.SettingsScreen
 
 enum class AppRoute(val path: String) {
     MAIN("main"),
