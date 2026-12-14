@@ -1,15 +1,15 @@
 package com.practicum.playlistmaker.ui.navigation
 
-import android.content.Context
 import android.content.Intent
 import android.net.Uri
-import android.widget.Toast
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import com.practicum.playlistmaker.R
+import com.practicum.playlistmaker.ui.library.LibraryPlaceholderScreen
 import com.practicum.playlistmaker.ui.main.MainMenuScreen
 import com.practicum.playlistmaker.ui.search.SearchScreen
 import com.practicum.playlistmaker.ui.search.SearchViewModel
@@ -20,6 +20,8 @@ enum class AppRoute(val path: String) {
     MAIN("main"),
     SEARCH("search"),
     TRACK_DETAILS("track_details"),
+    PLAYLISTS("playlists"),
+    FAVORITES("favorites"),
     SETTINGS("settings")
 }
 
@@ -39,12 +41,8 @@ fun PlaylistHost(
         composable(AppRoute.MAIN.path) {
             MainMenuScreen(
                 onSearchClick = { navController.navigate(AppRoute.SEARCH.path) },
-                onPlaylistsClick = {
-                    showSectionToast(context, context.getString(R.string.menu_playlists))
-                },
-                onFavoritesClick = {
-                    showSectionToast(context, context.getString(R.string.menu_favorites))
-                },
+                onPlaylistsClick = { navController.navigate(AppRoute.PLAYLISTS.path) },
+                onFavoritesClick = { navController.navigate(AppRoute.FAVORITES.path) },
                 onSettingsClick = { navController.navigate(AppRoute.SETTINGS.path) }
             )
         }
@@ -60,6 +58,20 @@ fun PlaylistHost(
         composable(AppRoute.TRACK_DETAILS.path) {
             TrackDetailsScreen(
                 track = searchViewModel.selectedTrack,
+                onBackClick = { navController.popBackStack() }
+            )
+        }
+
+        composable(AppRoute.PLAYLISTS.path) {
+            LibraryPlaceholderScreen(
+                title = stringResource(R.string.menu_playlists),
+                onBackClick = { navController.popBackStack() }
+            )
+        }
+
+        composable(AppRoute.FAVORITES.path) {
+            LibraryPlaceholderScreen(
+                title = stringResource(R.string.menu_favorites),
                 onBackClick = { navController.popBackStack() }
             )
         }
@@ -93,9 +105,4 @@ fun PlaylistHost(
             )
         }
     }
-}
-
-private fun showSectionToast(context: Context, sectionName: String) {
-    val message = context.getString(R.string.toast_section_selected, sectionName)
-    Toast.makeText(context, message, Toast.LENGTH_SHORT).show()
 }

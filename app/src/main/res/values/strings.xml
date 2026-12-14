@@ -10,6 +10,7 @@
     <string name="title_media">Медиатека</string>
     <string name="title_settings">Настройки</string>
     <string name="navigate_back">Назад</string>
+    <string name="section_in_development">Раздел находится в разработке</string>
 
     <!-- Search -->
     <string name="search_placeholder">Поиск</string>
