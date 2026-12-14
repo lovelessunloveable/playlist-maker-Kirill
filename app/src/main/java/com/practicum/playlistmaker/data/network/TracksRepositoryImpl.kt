@@ -11,7 +11,8 @@ import java.util.Locale
 
 class TracksRepositoryImpl(
     private val networkClient: NetworkClient,
-    private val simulatedDelayMs: Long = SIMULATED_NETWORK_DELAY_MS
+    private val simulatedDelayMs: Long = SIMULATED_NETWORK_DELAY_MS,
+    private val errorMessageFormat: String? = null
 ) : TracksRepository {
     override suspend fun searchTracksContains(expression: String): List<Track> {
         if (simulatedDelayMs > 0L) {
@@ -19,7 +20,10 @@ class TracksRepositoryImpl(
         }
         val response = networkClient.doRequest(TracksSearchRequest(expression))
         if (response.resultCode != HTTP_OK || response !is TrackSearchResponse) {
-            throw IOException("Не удалось выполнить поиск треков (код ${response.resultCode})")
+            val message = errorMessageFormat?.let {
+                String.format(Locale.getDefault(), it, response.resultCode)
+            } ?: response.resultCode.toString()
+            throw IOException(message)
         }
 
         return response.results
@@ -46,7 +50,7 @@ class TracksRepositoryImpl(
 
     private companion object {
         const val HTTP_OK = 200
-        const val SIMULATED_NETWORK_DELAY_MS = 1_500L
+        const val SIMULATED_NETWORK_DELAY_MS = 3_000L
         const val MILLIS_PER_SECOND = 1_000L
         const val SECONDS_PER_MINUTE = 60L
     }
