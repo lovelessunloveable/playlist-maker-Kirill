@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Screen & Header -->
+    <dimen name="main_header_height">56dp</dimen>
+    <dimen name="toolbar_height">56dp</dimen>
+    <dimen name="screen_padding_horizontal">16dp</dimen>
+    <dimen name="screen_padding_vertical">16dp</dimen>
+    <dimen name="content_top_spacing">8dp</dimen>
+    <dimen name="surface_top_corner_radius">16dp</dimen>
+
+    <!-- Menu & Settings Rows -->
+    <dimen name="menu_item_height">60dp</dimen>
+    <dimen name="menu_item_icon_spacing">12dp</dimen>
+    <dimen name="icon_size_standard">24dp</dimen>
+    <dimen name="icon_size_small">20dp</dimen>
+    <dimen name="icon_size_tiny">16dp</dimen>
+
+    <!-- Text Sizes -->
+    <dimen name="text_size_main_title">22sp</dimen>
+    <dimen name="text_size_toolbar_title">20sp</dimen>
+    <dimen name="text_size_menu_item">16sp</dimen>
+    <dimen name="text_size_placeholder">20sp</dimen>
+</resources>
