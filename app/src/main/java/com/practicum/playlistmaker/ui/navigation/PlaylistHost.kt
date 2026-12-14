@@ -12,17 +12,21 @@ import androidx.navigation.compose.composable
 import com.practicum.playlistmaker.R
 import com.practicum.playlistmaker.ui.main.MainMenuScreen
 import com.practicum.playlistmaker.ui.search.SearchScreen
+import com.practicum.playlistmaker.ui.search.SearchViewModel
+import com.practicum.playlistmaker.ui.search.TrackDetailsScreen
 import com.practicum.playlistmaker.ui.setting.SettingsScreen
 
 enum class AppRoute(val path: String) {
     MAIN("main"),
     SEARCH("search"),
+    TRACK_DETAILS("track_details"),
     SETTINGS("settings")
 }
 
 @Composable
 fun PlaylistHost(
     navController: NavHostController,
+    searchViewModel: SearchViewModel,
     isDarkTheme: Boolean,
     onDarkThemeToggle: (Boolean) -> Unit
 ) {
@@ -47,6 +51,15 @@ fun PlaylistHost(
 
         composable(AppRoute.SEARCH.path) {
             SearchScreen(
+                searchViewModel = searchViewModel,
+                onTrackClick = { navController.navigate(AppRoute.TRACK_DETAILS.path) },
+                onBackClick = { navController.popBackStack() }
+            )
+        }
+
+        composable(AppRoute.TRACK_DETAILS.path) {
+            TrackDetailsScreen(
+                track = searchViewModel.selectedTrack,
                 onBackClick = { navController.popBackStack() }
             )
         }
