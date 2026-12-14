@@ -1,3 +1,37 @@
 <resources>
     <string name="app_name">Playlist Maker</string>
+    <string name="main_title">Playlist Maker</string>
+    <string name="menu_search">Поиск</string>
+    <string name="menu_playlists">Плейлисты</string>
+    <string name="menu_favorites">Избранное</string>
+    <string name="menu_settings">Настройки</string>
+    <string name="title_search">Поиск</string>
+    <string name="title_settings">Настройки</string>
+    <string name="navigate_back">Назад</string>
+    <string name="section_in_development">Раздел находится в разработке</string>
+
+    <!-- Search -->
+    <string name="search_placeholder">Поиск</string>
+    <string name="search_action_icon">Выполнить поиск</string>
+    <string name="search_clear_icon">Очистить запрос</string>
+    <string name="search_empty_result">Ничего не найдено</string>
+    <string name="search_error_title">Проблемы со связью</string>
+    <string name="search_error_message">Не удалось выполнить поиск треков (код %1$d)</string>
+    <string name="search_error_subtitle">Проверьте подключение к интернету</string>
+    <string name="track_details_title">Детали трека</string>
+    <string name="track_meta_format">%1$s • %2$s</string>
+    <string name="track_duration_label">Длительность: %1$s</string>
+    <string name="track_open_details">Открыть детали трека</string>
+
+    <!-- Settings -->
+    <string name="settings_dark_theme">Тёмная тема</string>
+    <string name="settings_share_app">Поделиться приложением</string>
+    <string name="settings_contact_support">Написать в поддержку</string>
+    <string name="settings_user_agreement">Пользовательское соглашение</string>
+    <string name="share_chooser_title">Поделиться приложением</string>
+    <string name="share_app_message">Попробуй приложение Playlist Maker: https://play.google.com/store/apps/details?id=com.practicum.playlistmaker</string>
+    <string name="support_recipient_email">lovelessunloveable@gmail.com</string>
+    <string name="support_email_subject">Сообщение разработчикам и разработчицам приложения Playlist Maker</string>
+    <string name="support_email_body">Спасибо разработчикам и разработчицам за крутое приложение!</string>
+    <string name="user_agreement_url">https://yandex.ru/legal/practicum_offer/</string>
 </resources>
