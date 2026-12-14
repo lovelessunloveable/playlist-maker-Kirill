@@ -1,4 +1,4 @@
-package com.practicum.playlistmaker
+package com.practicum.playlistmaker.ui.setting
 
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.clickable
@@ -23,6 +23,7 @@ import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import com.practicum.playlistmaker.R
 import com.practicum.playlistmaker.ui.components.AppTopBar
 import com.practicum.playlistmaker.ui.theme.spResource
 
